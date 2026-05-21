@@ -1,0 +1,29 @@
+sourceSets.main.java.srcDirs = ["src/main/java/"]
+sourceSets.main.resources.srcDirs = ["src/main/resources/"]
+
+dependencies {
+    testImplementation "org.mockito:mockito-junit-jupiter:5.11.0"
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+}
+
+tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+    useJUnitPlatform()
+}
+
+// ── Test dependencies added by jacoco-coverage-gen ──
+dependencies {
+    testImplementation "org.mockito:mockito-core:5.11.0"
+    testImplementation "org.junit.jupiter:junit-jupiter-api:5.11.4"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.11.4"
+    testImplementation "javax.servlet:javax.servlet-api:4.0.1"
+}
+configurations.all {
+    exclude group: "org.mockito", module: "mockito-all"
+}
+
+test {
+    finalizedBy jacocoTestReport
+    jacoco {
+        destinationFile = file("${buildDir}/jacoco/test.exec")
+    }
+}
